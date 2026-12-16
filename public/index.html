@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Student Portal for registration, login, profiles, and administration."
+    />
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" id="topbar" hidden>
+        <a class="brand" href="#" data-view="profile">
+          <span class="brand-mark">SP</span>
+          <span>Student Portal</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view="profile">
+            My Profile
+          </button>
+          <button class="nav-link" type="button" data-view="admin" id="adminNav" hidden>
+            Admin Panel
+          </button>
+        </nav>
+        <div class="account-menu">
+          <span class="role-pill" id="rolePill">Student</span>
+          <button class="icon-button" type="button" id="logoutButton" title="Log out">
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only">Log out</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="auth-view" id="authView">
+          <div class="auth-art">
+            <div class="auth-art-content">
+              <div class="brand brand-light">
+                <span class="brand-mark">SP</span>
+                <span>Student Portal</span>
+              </div>
+              <div>
+                <p class="eyebrow">Your academic journey</p>
+                <h1>Everything you need to manage your student account.</h1>
+                <p class="auth-art-copy">
+                  Register, keep your profile current, and access your academic information
+                  in one secure place.
+                </p>
+              </div>
+              <div class="feature-row">
+                <span>Secure account</span>
+                <span>Instant access</span>
+                <span>Profile management</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-panel">
+            <div class="auth-card">
+              <div class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab active" type="button" role="tab" data-auth="login">
+                  Log in
+                </button>
+                <button class="auth-tab" type="button" role="tab" data-auth="register">
+                  Create account
+                </button>
+              </div>
+
+              <div class="auth-heading">
+                <p class="eyebrow" id="authEyebrow">Welcome back</p>
+                <h2 id="authTitle">Log in to your account</h2>
+                <p id="authSubtitle">Enter your details to continue to your student profile.</p>
+              </div>
+
+              <form id="loginForm" novalidate>
+                <label class="field">
+                  <span>Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="student@example.com"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <span class="password-field">
+                    <input
+                      type="password"
+                      name="password"
+                      autocomplete="current-password"
+                      placeholder="Enter your password"
+                      minlength="8"
+                      required
+                    />
+                    <button type="button" class="password-toggle" data-password-toggle>
+                      Show
+                    </button>
+                  </span>
+                </label>
+                <button class="primary-button full-width" type="submit">
+                  <span>Log in</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div class="auth-form-actions">
+                  <button class="text-button" type="button" id="forgotPasswordLink">
+                    Forgot password?
+                  </button>
+                </div>
+              </form>
+
+              <form id="forgotPasswordForm" hidden novalidate>
+                <p class="form-note">
+                  Enter your account email. If it is registered, we’ll email you a reset token.
+                </p>
+                <label class="field">
+                  <span>Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="student@example.com"
+                    required
+                  />
+                </label>
+                <button class="primary-button full-width" type="submit">
+                  <span>Send reset token</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div class="auth-form-actions">
+                  <button class="text-button" type="button" data-auth-back>
+                    Back to log in
+                  </button>
+                </div>
+              </form>
+
+              <form id="resetPasswordForm" hidden novalidate>
+                <p class="form-note">
+                  Enter the one-time token from your email and choose a new password.
+                  The token expires after 15 minutes.
+                </p>
+                <label class="field">
+                  <span>Reset token</span>
+                  <input
+                    type="text"
+                    name="token"
+                    autocomplete="one-time-code"
+                    placeholder="Paste the token from your email"
+                    pattern="[a-fA-F0-9]{64}"
+                    minlength="64"
+                    maxlength="64"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>New password</span>
+                  <input
+                    type="password"
+                    name="newPassword"
+                    autocomplete="new-password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Confirm new password</span>
+                  <input
+                    type="password"
+                    name="confirmPassword"
+                    autocomplete="new-password"
+                    placeholder="Repeat your new password"
+                    minlength="8"
+                    required
+                  />
+                </label>
+                <button class="primary-button full-width" type="submit">
+                  <span>Reset password</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <div class="auth-form-actions">
+                  <button class="text-button" type="button" id="requestAnotherToken">
+                    Request another token
+                  </button>
+                  <button class="text-button" type="button" data-auth-back>
+                    Back to log in
+                  </button>
+                </div>
+              </form>
+
+              <form id="registerForm" hidden novalidate>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Full name</span>
+                    <input
+                      type="text"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      minlength="2"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Course</span>
+                    <input
+                      type="text"
+                      name="course"
+                      placeholder="e.g. Computer Science"
+                      required
+                    />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Email address</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="student@example.com"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Password</span>
+                  <span class="password-field">
+                    <input
+                      type="password"
+                      name="password"
+                      autocomplete="new-password"
+                      placeholder="At least 8 characters"
+                      minlength="8"
+                      required
+                    />
+                    <button type="button" class="password-toggle" data-password-toggle>
+                      Show
+                    </button>
+                  </span>
+                </label>
+                <label class="field">
+                  <span>Confirm password</span>
+                  <input
+                    type="password"
+                    name="confirmPassword"
+                    autocomplete="new-password"
+                    placeholder="Repeat your password"
+                    minlength="8"
+                    required
+                  />
+                </label>
+                <label class="upload-field">
+                  <input
+                    type="file"
+                    name="profileImage"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    required
+                  />
+                  <span class="upload-preview" id="registerPreview">+</span>
+                  <span>
+                    <strong>Profile picture</strong>
+                    <small>JPG, JPEG or PNG · Maximum 2 MB</small>
+                  </span>
+                </label>
+                <button class="primary-button full-width" type="submit">
+                  <span>Create account</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard" id="profileView" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Student account</p>
+              <h1>My profile</h1>
+              <p>View and update your personal student information.</p>
+            </div>
+          </div>
+
+          <div class="profile-layout">
+            <article class="profile-card">
+              <div class="profile-cover"></div>
+              <div class="profile-card-body">
+                <div class="profile-avatar-wrap">
+                  <img class="profile-avatar" id="profileAvatar" alt="Profile" />
+                  <span class="profile-avatar-fallback" id="profileAvatarFallback">S</span>
+                </div>
+                <div class="profile-name">
+                  <h2 id="profileName">Student</h2>
+                  <span class="role-pill" id="profileRole">Student</span>
+                </div>
+                <p class="profile-email" id="profileEmail"></p>
+                <div class="profile-divider"></div>
+                <dl class="profile-details">
+                  <div>
+                    <dt>Course</dt>
+                    <dd id="profileCourse">—</dd>
+                  </div>
+                  <div>
+                    <dt>Account created</dt>
+                    <dd id="profileCreated">—</dd>
+                  </div>
+                  <div>
+                    <dt>Student ID</dt>
+                    <dd id="profileId">—</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-heading">
+                <div>
+                  <h2>Profile picture</h2>
+                  <p>Upload a clear JPG, JPEG or PNG image up to 2 MB.</p>
+                </div>
+              </div>
+              <form id="imageForm">
+                <label class="image-drop-zone" id="imageDropZone">
+                  <input
+                    type="file"
+                    name="profileImage"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    required
+                  />
+                  <span class="drop-icon" aria-hidden="true">↑</span>
+                  <strong>Choose a new picture</strong>
+                  <small>or drag and drop it here</small>
+                </label>
+                <div class="selected-file" id="selectedFile" hidden>
+                  <span id="selectedFileName"></span>
+                  <button type="button" id="clearImage">Remove</button>
+                </div>
+                <button class="secondary-button full-width" type="submit">
+                  Update profile picture
+                </button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard" id="adminView" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Administration</p>
+              <h1>Student management</h1>
+              <p>Review registered students and manage their accounts.</p>
+            </div>
+            <button class="secondary-button" type="button" id="refreshAdmin">
+              Refresh
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>Total students</span>
+              <strong id="totalStudents">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Courses</span>
+              <strong id="totalCourses">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Administrators</span>
+              <strong id="totalAdmins">0</strong>
+            </article>
+          </div>
+
+          <article class="table-card">
+            <div class="table-toolbar">
+              <div>
+                <h2>Registered students</h2>
+                <p id="studentCount">No students loaded</p>
+              </div>
+              <label class="search-field">
+                <span class="sr-only">Search students</span>
+                <input type="search" id="studentSearch" placeholder="Search name, email or course" />
+              </label>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody"></tbody>
+              </table>
+              <div class="empty-state" id="adminEmpty" hidden>
+                <strong>No students found</strong>
+                <span>Try another search or refresh the student list.</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <div class="loading-overlay" id="loadingOverlay" hidden>
+      <span class="spinner"></span>
+      <span>Loading...</span>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
