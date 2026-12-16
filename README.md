@@ -297,7 +297,10 @@ Authorization: Bearer <admin-jwt-token>
 - Public registration cannot assign the admin role.
 - Admin accounts must be created through the seed script.
 
-## License
 
-This project is created for Assignment 15: Student Profile & Secure Account
-Management System.
+
+https://github.com/user-attachments/assets/06b5e0b8-ef37-4cfd-82e3-cb67cfa7880d
+
+
+
+
